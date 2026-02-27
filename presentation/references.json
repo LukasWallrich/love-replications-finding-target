@@ -1,0 +1,187 @@
+{
+  "isager2025": {
+    "authors": "Isager, P. M., van 't Veer, A. E., & Lakens, D.",
+    "year": 2025,
+    "title": "Replication value as a function of citation impact and sample size",
+    "journal": "Meta-Psychology",
+    "volume": "9",
+    "doi": "10.15626/mp.2022.3300"
+  },
+  "feldman2025": {
+    "authors": "Feldman, G.",
+    "year": 2025,
+    "title": "The value of replications goes beyond replicability and is associated with the value of the research it replicates: Commentary on Isager et al. (2025)",
+    "journal": "Meta-Psychology",
+    "volume": "9",
+    "doi": "10.15626/mp.2024.4326"
+  },
+  "fillon2025": {
+    "authors": "Fillon, A., & Chandrashekar, S. P.",
+    "year": 2025,
+    "title": "The Replication Dilemma: Potential Challenges in Measuring Replication Value -- A Commentary on Isager et al. (2025)",
+    "journal": "Meta-Psychology",
+    "volume": "9",
+    "doi": "10.15626/mp.2024.4312"
+  },
+  "bekkers2025": {
+    "authors": "Bekkers, R.",
+    "year": 2025,
+    "title": "Replication Value Increases With Transparency, Test Severity, and Societal Impact",
+    "journal": "Meta-Psychology",
+    "volume": "9",
+    "doi": "10.15626/mp.2024.4194"
+  },
+  "beerdsen2025": {
+    "authors": "Beerdsen, E.",
+    "year": 2025,
+    "title": "Replication Value in the Courtroom: A Commentary on Isager, van 't Veer & Lakens",
+    "journal": "Meta-Psychology",
+    "volume": "9",
+    "doi": "10.15626/mp.2024.4325"
+  },
+  "bomm2025": {
+    "authors": "Bomm, L., Peterson, D., & Bakker, B.",
+    "year": 2025,
+    "title": "Replication Value Usage and its Performance for Large Sample Sizes - Commentary on Isager et al. (2025)",
+    "journal": "Meta-Psychology",
+    "volume": "9",
+    "doi": "10.15626/mp.2024.4324"
+  },
+  "takashima2025": {
+    "authors": "Takashima, K., & Yamada, Y.",
+    "year": 2025,
+    "title": "Valuing replication value",
+    "journal": "Meta-Psychology",
+    "volume": "9",
+    "doi": "10.15626/mp.2024.4210"
+  },
+  "baumeister1998": {
+    "authors": "Baumeister, R. F., Bratslavsky, E., Muraven, M., & Tice, D. M.",
+    "year": 1998,
+    "title": "Ego depletion: Is the active self a limited resource?",
+    "journal": "Journal of Personality and Social Psychology",
+    "volume": "74",
+    "issue": "5",
+    "pages": "1252-1265",
+    "doi": "10.1037/0022-3514.74.5.1252"
+  },
+  "hagger2016": {
+    "authors": "Hagger, M. S., Chatzisarantis, N. L. D., Alberts, H., ... & Zwienenberg, M.",
+    "year": 2016,
+    "title": "A multilab preregistered replication of the ego-depletion effect",
+    "journal": "Perspectives on Psychological Science",
+    "volume": "11",
+    "issue": "4",
+    "pages": "546-573",
+    "doi": "10.1177/1745691616652873"
+  },
+  "sisk2018": {
+    "authors": "Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L., & Macnamara, B. N.",
+    "year": 2018,
+    "title": "To what extent and under which circumstances are growth mind-sets important to academic achievement? Two meta-analyses",
+    "journal": "Psychological Science",
+    "volume": "29",
+    "issue": "4",
+    "pages": "549-571",
+    "doi": "10.1177/0956797617739704"
+  },
+  "wagenmakers2011": {
+    "authors": "Wagenmakers, E.-J., Wetzels, R., Borsboom, D., & van der Maas, H. L. J.",
+    "year": 2011,
+    "title": "Why psychologists must change the way they analyze their data: The case of psi",
+    "journal": "Journal of Personality and Social Psychology",
+    "volume": "100",
+    "issue": "3",
+    "pages": "426-432",
+    "doi": "10.1037/a0022790"
+  },
+  "bem2011": {
+    "authors": "Bem, D. J.",
+    "year": 2011,
+    "title": "Feeling the future: Experimental evidence for anomalous retroactive influences on cognition and affect",
+    "journal": "Journal of Personality and Social Psychology",
+    "volume": "100",
+    "issue": "3",
+    "pages": "407-425",
+    "doi": "10.1037/a0021524"
+  },
+  "wallrich2022": {
+    "authors": "Wallrich, L.",
+    "year": 2022,
+    "title": "[Re] Groups of diverse problem-solvers outperform groups of highest-ability problem-solvers - most of the time",
+    "journal": "ReScience C",
+    "volume": "8",
+    "issue": "1",
+    "doi": "10.5281/zenodo.7484072"
+  },
+  "dijksterhuis1998": {
+    "authors": "Dijksterhuis, A., & van Knippenberg, A.",
+    "year": 1998,
+    "title": "The relation between perception and behavior, or how to win a game of Trivial Pursuit",
+    "journal": "Journal of Personality and Social Psychology",
+    "volume": "74",
+    "issue": "4",
+    "pages": "865-877",
+    "doi": "10.1037/0022-3514.74.4.865"
+  },
+  "odonnell2018": {
+    "authors": "O'Donnell, M., Nelson, L. D., Ackermann, E., ... & Zganec, A. B.",
+    "year": 2018,
+    "title": "Registered Replication Report: Dijksterhuis and van Knippenberg (1998)",
+    "journal": "Perspectives on Psychological Science",
+    "volume": "13",
+    "issue": "2",
+    "pages": "268-294",
+    "doi": "10.1177/1745691618755704"
+  },
+  "shanks2013": {
+    "authors": "Shanks, D. R., Newell, B. R., Lee, E. H., ... & Moore, C.",
+    "year": 2013,
+    "title": "Priming intelligent behavior: An elusive phenomenon",
+    "journal": "PLoS ONE",
+    "volume": "8",
+    "issue": "4",
+    "pages": "e56515",
+    "doi": "10.1371/journal.pone.0056515"
+  },
+  "strack1988": {
+    "authors": "Strack, F., Martin, L. L., & Stepper, S.",
+    "year": 1988,
+    "title": "Inhibiting and facilitating conditions of the human smile: A nonobtrusive test of the facial feedback hypothesis",
+    "journal": "Journal of Personality and Social Psychology",
+    "volume": "54",
+    "issue": "5",
+    "pages": "768-777",
+    "doi": "10.1037/0022-3514.54.5.768"
+  },
+  "coles2022": {
+    "authors": "Coles, N. A., March, D. S., Marmolejo-Ramos, F., ... & Liuzza, M. T.",
+    "year": 2022,
+    "title": "A multi-lab test of the facial feedback hypothesis by the Many Smiles Collaboration",
+    "journal": "Nature Human Behaviour",
+    "volume": "6",
+    "issue": "12",
+    "pages": "1731-1742",
+    "doi": "10.1038/s41562-022-01458-9"
+  },
+  "kunert2016": {
+    "authors": "Kunert, R.",
+    "year": 2016,
+    "title": "Internal conceptual replications do not increase independent replication success",
+    "journal": "Psychonomic Bulletin & Review",
+    "volume": "23",
+    "issue": "5",
+    "pages": "1631-1638",
+    "doi": "10.3758/s13423-016-1030-9"
+  },
+  "roseler2024": {
+    "authors": "Röseler, L., Gendlina, T., Krapp, J., ... & Schütz, A.",
+    "year": 2024,
+    "title": "The replication database: Documenting the replicability of psychological science",
+    "journal": "Journal of Open Psychology Data",
+    "volume": "12",
+    "issue": "1",
+    "pages": "1-11",
+    "doi": "10.5334/jopd.101"
+  }
+}

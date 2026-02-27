@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finding Your Replication Target — Love Replications Week</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.css">
+    <style>
+        :root {
+            --lrw-dark: #3a3f47;
+            --lrw-cream: #faf8f0;
+            --lrw-gold: #c4a35a;
+            --lrw-gold-light: #d4b97a;
+            --lrw-white: #ffffff;
+            --lrw-text: #2d2d2d;
+            --lrw-text-light: #555;
+            --lrw-teal: #0097a7;
+            --lrw-red: #e53935;
+            --r-heading-color: var(--lrw-text);
+            --r-main-color: var(--lrw-text);
+            --r-link-color: var(--lrw-teal);
+            --r-background-color: var(--lrw-cream);
+        }
+        .reveal { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+        .reveal .slides section { text-align: left; padding-top: 60px; }
+        .reveal .slides section.center { text-align: center; }
+        .reveal .slides section::before {
+            content: "LOVE REPLICATIONS WEEK";
+            display: block; position: absolute; top: 0; left: 0; right: 0;
+            background: var(--lrw-dark); color: var(--lrw-white);
+            font-weight: 900; font-size: 0.55em; letter-spacing: 0.15em;
+            text-transform: uppercase; text-align: center;
+            padding: 0.35em 0 0.25em; border-bottom: 3px solid var(--lrw-gold); z-index: 10;
+        }
+        .reveal .slides section.dark-slide::before,
+        .reveal .slides section.title-slide::before { display: none; }
+
+        .reveal h1 { font-size: 2.0em; font-weight: 700; color: var(--lrw-white); text-transform: none; letter-spacing: normal; }
+        .reveal h2 { font-size: 1.5em; font-weight: 700; color: var(--lrw-text); margin-bottom: 0.6em; text-transform: none; }
+        .reveal h3 { font-size: 1.2em; font-weight: 600; color: var(--lrw-text); text-transform: none; }
+        .reveal p, .reveal li { font-size: 0.85em; line-height: 1.5; }
+        .reveal ul { margin-left: 1em; }
+        .reveal .small { font-size: 0.7em; color: var(--lrw-text-light); }
+
+        .title-slide { background: var(--lrw-dark) !important; text-align: center !important; padding-top: 0 !important; }
+        .title-slide .lrw-header { margin-top: 1em; margin-bottom: 0.3em; }
+        .title-slide .lrw-header-text {
+            font-weight: 900; font-size: 0.7em; letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--lrw-white); border-bottom: 3px solid var(--lrw-gold);
+            display: inline-block; padding-bottom: 0.2em;
+        }
+        .title-slide .lrw-header-text .gold { color: var(--lrw-gold); }
+        .title-slide h1 { font-size: 2.2em; margin-top: 0.5em; margin-bottom: 0.1em; }
+        .title-slide .subtitle { font-size: 1.0em; color: rgba(255,255,255,0.85); margin-bottom: 0.3em; }
+        .title-slide .author { font-size: 0.85em; color: var(--lrw-gold-light); margin-top: 0.5em; }
+        .title-slide .title-box {
+            border: 2px solid var(--lrw-gold); border-radius: 6px;
+            padding: 1.2em 2em; display: inline-block; margin-top: 1em;
+        }
+        .title-slide .logo-row {
+            background: var(--lrw-cream); padding: 1em 2em;
+            display: flex; justify-content: center; align-items: center; gap: 3em;
+            position: absolute; bottom: 0; left: 0; right: 0;
+        }
+        .title-slide .logo-row img { height: 60px; }
+
+        .dark-slide { background: var(--lrw-dark) !important; text-align: center !important; padding-top: 0 !important; }
+        .dark-slide h2, .dark-slide p { color: var(--lrw-white) !important; }
+        .dark-slide .closing-contact a { color: var(--lrw-gold-light) !important; }
+
+        .content-box {
+            background: var(--lrw-dark); color: var(--lrw-white);
+            border: 2px solid var(--lrw-gold); border-radius: 4px;
+            padding: 0.7em 1em; margin: 0.4em 0; font-size: 0.85em;
+        }
+        .content-box strong { color: var(--lrw-gold-light); }
+
+        .two-column { display: flex; gap: 2em; align-items: flex-start; }
+        .two-column > div { flex: 1; }
+
+        .reveal table { font-size: 0.75em; margin: 0.5em auto; border-collapse: collapse; }
+        .reveal table th { background: var(--lrw-dark); color: var(--lrw-white); padding: 0.5em 0.8em; text-transform: uppercase; font-size: 0.85em; letter-spacing: 0.05em; }
+        .reveal table td { padding: 0.5em 0.8em; border-bottom: 1px solid #ddd; vertical-align: top; }
+        .reveal table tr:nth-child(even) { background: rgba(196, 163, 90, 0.08); }
+
+        .gold { color: var(--lrw-gold); }
+        .teal { color: var(--lrw-teal); }
+        .red { color: var(--lrw-red); }
+
+        .reveal img { max-height: 450px; }
+        .img-zoom-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.85); z-index: 9999;
+            display: flex; align-items: center; justify-content: center; cursor: zoom-out;
+        }
+        .img-zoom-overlay img { max-width: 95vw; max-height: 95vh; object-fit: contain; box-shadow: 0 0 40px rgba(0,0,0,0.5); }
+        .reveal .slides img:not(.no-zoom):not(#cc-logo) { cursor: zoom-in; }
+
+        .reveal .slide-number { color: var(--lrw-text-light); font-size: 0.5em; }
+        .footnote { font-size: 0.5em; color: #888; position: absolute; bottom: 0.5em; }
+
+        cite { font-style: normal; }
+        cite a { color: var(--lrw-teal); text-decoration: none; }
+        cite a:hover { text-decoration: underline; }
+
+        #bibliography ul { font-size: 0.6em; line-height: 1.6; list-style-type: none; padding-left: 0; }
+        #bibliography li { margin-bottom: 0.4em; }
+
+        .formula {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.3em; text-align: center; padding: 0.5em;
+            color: var(--lrw-gold-light);
+        }
+        .formula .var { font-style: italic; }
+        .formula sub { font-size: 0.7em; }
+
+        .screenshot-placeholder {
+            background: var(--lrw-dark); border: 2px dashed var(--lrw-gold); border-radius: 4px;
+            width: 100%; height: 320px; display: flex; align-items: center; justify-content: center;
+            color: var(--lrw-gold-light); font-size: 0.8em; text-align: center;
+        }
+
+        .big-quote {
+            font-size: 1.15em; font-style: italic;
+            border-left: 4px solid var(--lrw-gold); padding: 0.5em 1em; margin: 0.5em 0;
+            color: var(--lrw-text);
+        }
+        .big-quote .attribution { font-style: normal; font-size: 0.75em; color: var(--lrw-text-light); margin-top: 0.3em; }
+
+        .step-list { list-style: none !important; padding-left: 0; }
+        .step-list li { padding: 0.3em 0 0.3em 2.5em; position: relative; margin-bottom: 0.3em; }
+        .step-list li .step-num {
+            position: absolute; left: 0; top: 0.2em;
+            background: var(--lrw-gold); color: var(--lrw-white);
+            width: 1.8em; height: 1.8em; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.8em;
+        }
+
+        .closing-contact { margin-top: 1em; }
+        .closing-contact img {
+            border-radius: 50%; width: 100px; height: 100px;
+            object-fit: cover; border: 3px solid var(--lrw-gold);
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <img src="images/cc-by.svg" alt="CC-BY" id="cc-logo" style="position: absolute; top: 10px; left: 10px; height: 45px; z-index: 100; display: none;">
+        <div class="slides">
+
+            <!-- ====================== SLIDE 1: TITLE ====================== -->
+            <section class="title-slide center" data-background-color="#3a3f47" data-state="show-cc">
+                <div class="lrw-header">
+                    <span class="lrw-header-text">LOVE REPLICATIONS <span class="gold">WEEK</span></span>
+                </div>
+
+                <div class="title-box">
+                    <h1>Finding Your Replication Target</h1>
+                    <p class="author">Lukas Wallrich</p>
+                </div>
+
+                <div class="logo-row">
+                    <span style="color: var(--lrw-text-light); font-size: 0.7em; letter-spacing: 0.05em;">Lunchtime Talk &mdash; 4 March 2026</span>
+                </div>
+            </section>
+
+            <!-- ====================== SLIDE 2: ROADMAP ====================== -->
+            <section>
+                <h2>Four Lenses for Choosing a Target</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em;">
+                    <div class="content-box fragment">
+                        <strong>1. Replication Value</strong><br>
+                        How important is it to know whether this finding holds?
+                    </div>
+                    <div class="content-box fragment">
+                        <strong>2. Personal Motivation</strong><br>
+                        Why does <em>this</em> study matter to <em>you</em>?
+                    </div>
+                    <div class="content-box fragment">
+                        <strong>3. Feasibility</strong><br>
+                        Can you actually pull it off?
+                    </div>
+                    <div class="content-box fragment">
+                        <strong>4. Prior Replications</strong><br>
+                        Has someone already answered the question?
+                    </div>
+                </div>
+                <aside class="notes">
+                    Framing slide. These four lenses form a decision funnel. We'll spend the most time on Lens 1 because there's a fascinating recent debate about how to quantify replication value. The lenses work together, not as a strict sequence.
+                </aside>
+            </section>
+
+            <!-- ====================== SLIDE 3: RV_Cn FORMULA ====================== -->
+            <section>
+                <h2>Lens 1: Replication Value</h2>
+                <div class="content-box fragment">
+                    <strong>RV<sub>Cn</sub></strong> = Value &times; Uncertainty
+                    <div class="formula">
+                        <span class="var">RV</span><sub>Cn</sub> = <span class="var">Citations / Year</span> &times; 1 / &radic;<span class="var">n</span>
+                    </div>
+                </div>
+                <p class="fragment" style="margin-top:0.4em; font-size:0.8em;">
+                    <cite key="isager2025"></cite> &mdash; 4-step workflow: <strong>Curate</strong> &rarr; <strong>Calculate</strong> &rarr; <strong>Inspect</strong> &rarr; <strong>Select</strong>
+                </p>
+                <div class="fragment" style="margin-top:0.4em;">
+                    <p>
+                        <strong class="teal">Success case:</strong> Ego depletion &mdash; <cite key="baumeister1998"></cite> &mdash; 5,000+ citations, original <em>N</em>&nbsp;=&nbsp;67.
+                        The formula would flag it as high-priority. The <cite key="hagger2016">Hagger et al. (2016)</cite> RRR across 23 labs found <em>d</em>&nbsp;=&nbsp;0.04.
+                    </p>
+                </div>
+                <aside class="notes">
+                    Isager et al. proposed RV_Cn in Meta-Psychology. The key idea: replicate studies that are both highly cited (high stakes) and based on small samples (high uncertainty). The formula is presented as a heuristic, not a decision-maker. The 4-step workflow includes a critical "Inspect" step — a qualitative safety valve. The ego depletion case shows the formula working well: Baumeister et al. had massive citations and a small sample (N=67 in Study 1). When Hagger et al. ran the Registered Replication Report across 23 labs, the effect was essentially zero (d = 0.04). High citations meant high stakes, and replication revealed the problem.
+                </aside>
+            </section>
+
+            <!-- ====================== SLIDE 4: CRITIQUES ====================== -->
+            <section>
+                <h2>Critiques of RV<sub>Cn</sub></h2>
+                <div class="two-column" style="font-size: 0.78em;">
+                    <div>
+                        <h3 class="gold" style="margin-bottom:0.3em;">Value (citations) problems</h3>
+                        <ul style="margin-top:0;">
+                            <li class="fragment"><strong>Invisible impact</strong> &mdash; courtroom/policy research can have huge stakes with modest citations <cite key="beerdsen2025" parens></cite>; e.g. growth mindset: widely adopted in education, but meta found <em>d</em>&nbsp;=&nbsp;0.08 <cite key="sisk2018" parens></cite></li>
+                            <li class="fragment"><strong>Prestige / Matthew Effect</strong> &mdash; citations reflect <em>who</em> you are, not just what you found <cite key="fillon2025" parens></cite></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="gold" style="margin-bottom:0.3em;">Uncertainty (sample size) problems</h3>
+                        <ul style="margin-top:0;">
+                            <li class="fragment"><strong>Sensitivity collapse</strong> for large-<em>N</em> fields &mdash; formula stops discriminating <cite key="bomm2025" parens></cite></li>
+                            <li class="fragment"><strong>Large-<em>N</em> secondary data</strong> with many researcher degrees of freedom &mdash; p-hacking territory, yet formula ranks these <em>low</em></li>
+                            <li class="fragment"><strong>Small-<em>N</em>-valid fields</strong> (psychophysics) &mdash; small samples &ne; uncertain results <cite key="takashima2025" parens></cite></li>
+                        </ul>
+                    </div>
+                </div>
+                <aside class="notes">
+                    Two-column slide covering critiques from the Meta-Psychology commentaries. On the value side: Beerdsen highlights that research with massive legal/policy impact can have modest citation counts — growth mindset is a great example: widely adopted in education worldwide, but the meta-analytic effect is tiny. Fillon & Chandrashekar point out that citations are driven by prestige (the Matthew Effect). On the uncertainty side: Bomm et al. show the formula collapses for large-N fields (the 1/sqrt(n) term approaches zero); large-N secondary data analyses with many variables are prime p-hacking territory but would get LOW RV scores; Takashima & Yamada note that in psychophysics, small samples are perfectly valid because within-subject variance is low.
+                </aside>
+            </section>
+
+            <!-- ====================== SLIDE 5: POTTERY BARN RULE ====================== -->
+            <section>
+                <h2>The Bigger Picture</h2>
+                <div class="big-quote fragment">
+                    "If it was valuable enough to publish, it is valuable enough to replicate."
+                    <div class="attribution">&mdash; <cite key="feldman2025"></cite></div>
+                </div>
+                <p class="fragment">With replication rates in psychology estimated at around 1%, the bottleneck is <strong>motivation</strong>, not selection.</p>
+                <div class="content-box fragment" style="margin-top: 0.6em;">
+                    <strong>Consensus:</strong> RV<sub>Cn</sub> is a useful <em>heuristic filter</em>, but qualitative judgment is essential &mdash; and formulas must not become <span class="red">gatekeeping tools</span> for rejecting replications of "low-score" studies.
+                </div>
+                <aside class="notes">
+                    Feldman's Pottery Barn Rule: we replicate so little that any replication has value. With rates around 1% (Makel et al., 2012), selection isn't the bottleneck; motivation is. But there's a real risk: if formulas become institutionalised, reviewers might use low RV scores to reject otherwise valuable replication manuscripts. The emerging consensus from the debate: RV_Cn works as a heuristic filter to narrow a large pool, but qualitative judgment is what actually ensures you pick a good target — and we must guard against formulas becoming gatekeeping tools. Transition: "Which brings us to the more personal lenses."
+                </aside>
+            </section>
+
+            <!-- ====================== SLIDE 6: PERSONAL MOTIVATION ====================== -->
+            <section>
+                <h2>Lens 2: Personal Motivation</h2>
+                <ul>
+                    <li class="fragment"><strong>Relevance to your research</strong> &mdash; replications can be marathons; intrinsic motivation sustains you</li>
+                    <li class="fragment"><strong>Skills you want to develop</strong> &mdash; a replication is a structured way to learn a method</li>
+                    <li class="fragment"><strong>Foothold in a field</strong> &mdash; establishes credibility and collaborator networks</li>
+                </ul>
+                <div class="content-box fragment" style="margin-top: 0.8em;">
+                    <strong>Example:</strong> <cite key="wagenmakers2011"></cite> reanalysed <cite key="bem2011">Bem's (2011)</cite> precognition data using Bayesian methods &mdash; not because they cared about ESP, but to demonstrate the inadequacy of <em>p</em>-values. Their paper became a landmark for statistical reform.
+                </div>
+                <aside class="notes">
+                    Shift to the personal side. Replications take time and energy. If you don't care about the topic, you won't finish. Three types of motivation: the topic itself, the skills you'll learn, and the professional foothold it gives you. The Wagenmakers example is brilliant: they reanalysed Bem's ESP data using Bayesian methods, not because they believed in precognition, but because the studies perfectly illustrated problems with p-values. Their paper became one of the key papers in the Bayesian revolution. Note: it was a reanalysis, not a direct replication — actual replications were done by others (Ritchie et al., 2012; Galak et al., 2012).
+                </aside>
+            </section>
+
+            <!-- ====================== SLIDE 7: LEARNING EXAMPLE ====================== -->
+            <section>
+                <h2>Example: Learning via Replication</h2>
+                <div class="two-column">
+                    <div>
+                        <p><cite key="wallrich2022"></cite> &mdash; replicated Hong &amp; Page's agent-based model on diversity and problem-solving</p>
+                        <div class="fragment">
+                            <ul>
+                                <li><strong>Primary motivation:</strong> learn agent-based modelling</li>
+                                <li><strong>Side benefit:</strong> entered a research area I still work in</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="fragment" style="text-align: center;">
+                        <img src="images/rescience-figure.png" alt="Figure from Wallrich (2022) — diversity ABM replication" style="max-height: 300px; border-radius: 4px;">
+                        <p class="small" style="margin-top: 0.3em;">Published in ReScience C &mdash; a journal dedicated to computational replications</p>
+                    </div>
+                </div>
+                <aside class="notes">
+                    Personal example. I replicated Hong & Page's ABM on diversity primarily because I wanted to learn agent-based modelling. It was a structured, well-defined problem with clear success criteria. The side benefit: it got me into diversity research, which I still work on. ReScience C is worth knowing about: it's a journal specifically for computational replications, where you re-implement published code from scratch.
+                </aside>
+            </section>
+
+            <!-- ====================== SLIDE 8: FEASIBILITY ====================== -->
+            <section>
+                <h2>Lens 3: What Makes a Study Feasible?</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.6em;">
+                    <div class="content-box fragment" style="font-size:0.78em;">
+                        <strong>Transparency</strong><br>
+                        Open materials, data, code &mdash; can you <em>reproduce</em> before you replicate?
+                    </div>
+                    <div class="content-box fragment" style="font-size:0.78em;">
+                        <strong>Technical requirements</strong><br>
+                        Equipment, lab setup, specialised software, population access
+                    </div>
+                    <div class="content-box fragment" style="font-size:0.78em;">
+                        <strong>Expertise</strong><br>
+                        Analytical techniques, data collection skills, language requirements
+                    </div>
+                </div>
+                <aside class="notes">
+                    Three dimensions of feasibility. Transparency is first because it's a prerequisite: if you can't get the materials, you can't replicate. Ideally, reproduce the original analysis before you commit to a new data collection. Technical requirements are the practical constraints. Expertise includes not just stats skills but things like being able to run the task in the original language. A cautionary example: Dijksterhuis and van Knippenberg (1998) didn't share a standardised protocol for professor priming. When Shanks et al. (2013) tried to replicate, they had to make design choices, which critics used to dismiss their null findings. It took years for the O'Donnell et al. (2018) RRR to get off the ground, partly because of these transparency issues.
+                </aside>
+            </section>
+
+            <!-- ====================== SLIDE 9: FEASIBILITY TRADE-OFF ====================== -->
+            <section>
+                <h2>The Feasibility Trade-off</h2>
+                <div class="two-column">
+                    <div>
+                        <h3 class="teal fragment" data-fragment-index="0" style="font-size:1em; margin-bottom:0.3em;">Easy targets aren't always best</h3>
+                        <ul>
+                            <li class="fragment" style="font-size:0.75em;">Transparent studies are easiest but may be <em>least</em> in need of scrutiny</li>
+                            <li class="fragment" style="font-size:0.75em;">Online surveys dominate &mdash; replication literature skewed towards brief online effects</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="red fragment" data-fragment-index="0" style="font-size:1em; margin-bottom:0.3em;">Difficult studies can yield richer insights</h3>
+                        <ul>
+                            <li class="fragment" style="font-size:0.75em;">Facial feedback / pen-in-mouth <cite key="strack1988" parens></cite> &mdash; lab-based, can't be done on MTurk</li>
+                            <li class="fragment" style="font-size:0.75em;">Initial RRR found no effect, but the Many Smiles Collaboration <cite key="coles2022"></cite> tested multiple methods</li>
+                            <li class="fragment" style="font-size:0.75em;">Result: effect depends on <em>how</em> feedback is induced &mdash; theory advanced, not just yes/no</li>
+                        </ul>
+                    </div>
+                </div>
+                <aside class="notes">
+                    There's a tension in feasibility. The easiest studies to replicate (open materials, online delivery) may be the ones that least need scrutiny. Meanwhile, the replication literature is heavily skewed towards brief online effects because those are easiest. The facial feedback case is a perfect counterexample: Strack et al.'s pen-in-mouth paradigm is lab-based and in-person. Wagenmakers et al.'s RRR found no effect, but the Many Smiles Collaboration went further, testing multiple methods of inducing facial feedback. They found the effect is real but depends on the method — advancing our theoretical understanding rather than just producing a yes/no verdict. Difficult replications can be more valuable precisely because they force you to think about mechanisms.
+                </aside>
+            </section>
+
+            <!-- ====================== SLIDE 10: PRIOR REPLICATIONS ====================== -->
+            <section>
+                <h2>Lens 4: Has It Already Been Replicated?</h2>
+                <ul>
+                    <li class="fragment">Before committing, check whether the question has already been answered <em>conclusively</em></li>
+                    <li class="fragment">Look for: direct replications, meta-analyses, registered replication reports</li>
+                    <li class="fragment">Beware: conceptual replications within the original paper do <em>not</em> predict independent replication success <cite key="kunert2016" parens></cite></li>
+                    <li class="fragment">Even partial replications can inform your design</li>
+                </ul>
+                <p class="small fragment" style="margin-top:0.5em;">The FORRT Replication Database <cite key="roseler2024" parens></cite> now catalogues 1,200+ replication attempts.</p>
+                <aside class="notes">
+                    Final lens before the tools. Always check whether someone has already replicated your target — conclusively. Look for direct replications, meta-analyses, and RRRs. Important: don't be reassured by conceptual replications within the original paper (multiple studies testing the same idea with different methods). Kunert (2016) showed these do not predict whether the effect will replicate independently — they may instead reflect questionable research practices. The FORRT Replication Database now catalogues over 1,200 replication attempts and is a great starting point.
+                </aside>
+            </section>
+
+            <!-- ====================== SLIDE 11: FLORA ANNOTATOR ====================== -->
+            <section>
+                <h2>Tool: FLoRA Annotator</h2>
+                <div class="two-column">
+                    <div>
+                        <p><strong><a href="https://forrt.org/annotator" target="_blank">forrt.org/annotator</a></strong></p>
+                        <ul>
+                            <li class="fragment">Upload a reference list</li>
+                            <li class="fragment">Instantly see which studies have been replicated and how the authors interpreted results</li>
+                        </ul>
+                        <p class="fragment" style="margin-top: 0.5em;">
+                            <strong>Use case:</strong> Screen a list of replication candidates, or a reading/reference list.
+                        </p>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="images/flora-annotator.png" alt="FLoRA Annotator interface" style="max-height: 350px; border-radius: 4px;">
+                    </div>
+                </div>
+                <aside class="notes">
+                    FLoRA Annotator is a FORRT tool. You upload a reference list — say, a list of candidate studies you're considering, or a reading list for a course — and it highlights which studies have been replicated and how the original authors interpreted the replication results. It's a quick way to spot gaps and prioritise. Great for screening within your own area of expertise.
+                </aside>
+            </section>
+
+            <!-- ====================== SLIDE 12: FRED EXPLORER ====================== -->
+            <section>
+                <h2>Tool: FReD Explorer</h2>
+                <div class="two-column">
+                    <div>
+                        <p><strong><a href="https://forrt.org/fred" target="_blank">forrt.org/fred</a></strong></p>
+                        <ul>
+                            <li class="fragment">Browse the FORRT Replication Database interactively</li>
+                            <li class="fragment">Search by effect, author, or field</li>
+                            <li class="fragment">See replication outcomes and typical effect size shrinkage</li>
+                        </ul>
+                        <p class="fragment" style="margin-top: 0.5em; font-size: 0.8em;">
+                            <strong>Use case:</strong> Explore which areas of your field have been replicated (or not) and calibrate effect size expectations.
+                        </p>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="images/fred-explorer.png" alt="FReD Explorer interface" style="max-height: 350px; border-radius: 4px;">
+                    </div>
+                </div>
+                <aside class="notes">
+                    FReD Explorer is the interactive front-end for the FORRT Replication Database. You can search by effect name, author, or field. It shows replication outcomes and effect sizes, including typical effect size shrinkage from original to replication. Use it to explore which areas of your field have been replicated and which haven't. It's also useful for calibrating your expectations about effect sizes — replication effects are typically smaller than originals.
+                </aside>
+            </section>
+
+            <!-- ====================== SLIDE 13: DECISION FUNNEL ====================== -->
+            <section>
+                <h2>A Possible Decision Funnel</h2>
+                <ul class="step-list">
+                    <li class="fragment"><span class="step-num">1</span><strong>Brainstorm</strong> candidates from your reading, teaching, and collaborations</li>
+                    <li class="fragment"><span class="step-num">2</span><strong>Screen</strong> with FLoRA Annotator &mdash; which studies lack replication evidence?</li>
+                    <li class="fragment"><span class="step-num">3</span><strong>Evaluate</strong> each candidate: replication value, feasibility, your motivation</li>
+                    <li class="fragment"><span class="step-num">4</span><strong>Reproduce</strong> the original analysis (if possible) before committing to new data collection</li>
+                    <li class="fragment"><span class="step-num">5</span><strong>Commit</strong> and pre-register your replication</li>
+                </ul>
+                <aside class="notes">
+                    Pulling it all together into a practical workflow — one possible approach, not the only one. Step 1: brainstorm candidates from what you already know and read. Step 2: use FLoRA Annotator or FReD Explorer to check which have existing replication evidence. Step 3: evaluate the shortlist against the three lenses — replication value, feasibility, and personal motivation. Step 4: reproduce the original analysis if data and code are available. This is important: if you can't reproduce the original results from the original data, you've already learned something. But not all studies have open data, so this isn't always possible. Step 5: commit and pre-register. Pre-registration protects you and the field.
+                </aside>
+            </section>
+
+            <!-- ====================== SLIDE 14: KEY TAKEAWAYS ====================== -->
+            <section>
+                <h2>Key Takeaways</h2>
+                <div class="content-box fragment">
+                    <strong>Formulas help, but judgment is essential.</strong>
+                    RV<sub>Cn</sub> is a useful screening tool, not a decision-maker.
+                </div>
+                <div class="content-box fragment">
+                    <strong>Replications are a chance to develop.</strong>
+                    Pick something you care about &mdash; the topic, the method, or the field.
+                </div>
+                <div class="content-box fragment">
+                    <strong>Reproduce before you replicate.</strong>
+                    Re-analyse the original data first. If you can't reproduce the original findings, that's already informative.
+                </div>
+                <p class="fragment" style="text-align: center; margin-top: 0.5em; font-size: 1.05em;">
+                    <strong>The best replication target is the one you actually finish.</strong>
+                </p>
+                <aside class="notes">
+                    Three take-home messages. First, formulas like RV_Cn are useful for screening large pools but must be complemented by qualitative judgment. Second, replications are a great development opportunity — they let you learn new methods, enter new fields, and build collaborations. Pick something you care about. Note that replications are not always well-incentivised in academic career structures, which is another reason intrinsic motivation matters. Third, reproduce before you replicate: try to reproduce the original findings from the original data before committing to new data collection. And the final thought: the best replication target is the one you actually finish. Perfect is the enemy of good. Don't let the search for the optimal target prevent you from doing any replication at all.
+                </aside>
+            </section>
+
+            <!-- ====================== SLIDE 15: CLOSING / Q&A ====================== -->
+            <section class="dark-slide center" data-background-color="#3a3f47" data-state="show-cc">
+                <div class="lrw-header">
+                    <span class="lrw-header-text">LOVE REPLICATIONS <span class="gold">WEEK</span></span>
+                </div>
+                <h2 style="margin-top: 1.5em;">Thank You!</h2>
+                <p style="color: var(--lrw-gold-light); font-size: 0.9em;">Questions &amp; Discussion</p>
+                <div class="closing-contact">
+                    <img src="images/headshot.jpg" alt="Lukas Wallrich" class="no-zoom" onerror="this.style.display='none'">
+                    <p style="color: var(--lrw-gold-light); font-size: 0.8em; margin-top: 0.5em;">
+                        <a href="mailto:l.wallrich@bbk.ac.uk" style="color: var(--lrw-gold-light);">l.wallrich@bbk.ac.uk</a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- ====================== SLIDE 16: REFERENCES ====================== -->
+            <section>
+                <h2>References</h2>
+                <div id="bibliography"></div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/notes/notes.js"></script>
+    <script src="citations.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            fragments: new URLSearchParams(window.location.search).has('nofrag') ? false : true,
+            transition: 'slide',
+            transitionSpeed: 'default',
+            controls: true,
+            progress: true,
+            center: false,
+            width: 1280,
+            height: 720,
+            margin: 0.1,
+            plugins: [ RevealNotes ]
+        });
+
+        // Show CC logo on specific slides
+        const ccLogo = document.getElementById('cc-logo');
+        function updateCCLogo(slide) {
+            ccLogo.style.display = slide?.dataset?.state === 'show-cc' ? 'block' : 'none';
+        }
+        Reveal.on('slidechanged', event => updateCCLogo(event.currentSlide));
+        Reveal.on('ready', event => updateCCLogo(event.currentSlide));
+
+        // Click-to-zoom on images
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'IMG' && !e.target.classList.contains('no-zoom') && e.target.id !== 'cc-logo' && !e.target.closest('.logo-row')) {
+                const overlay = document.createElement('div');
+                overlay.className = 'img-zoom-overlay';
+                const img = document.createElement('img');
+                img.src = e.target.src;
+                overlay.appendChild(img);
+                overlay.addEventListener('click', function() { overlay.remove(); });
+                document.body.appendChild(overlay);
+            }
+        });
+    </script>
+</body>
+</html>
